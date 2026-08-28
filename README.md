@@ -8,7 +8,8 @@ I built a backend that answers questions only from a given set of documents, usi
 
 ## Video walkthrough
 
-📺 [Watch the walkthrough](https://www.youtube.com/watch?v=9LLIBBqfcbw) : install, ingest documents, start the server, ask a few questions, and a look at how the answer-generation flow works under the hood.
+[![Rag-LangGraph Walkthrough](https://img.youtube.com/vi/9LLIBBqfcbw/maxresdefault.jpg)](https://www.youtube.com/watch?v=9LLIBBqfcbw)
+Install, ingest documents, start the server, ask a few questions, and a look at how the answer-generation flow works under the hood.
 
 ## What it does
 
