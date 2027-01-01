@@ -25,10 +25,13 @@ def main():
     for q in questions:
         if q["category"] != "grounded":
             continue
-        text = sections.get((q["expected_source_files"][0], q["expected_section"]))
-        if text is None:
+        wanted = [(q["expected_source_files"][0], q["expected_section"])]
+        if "also_needs" in q:  # questions that need a second section
+            wanted.append(tuple(q["also_needs"]))
+        if any(key not in sections for key in wanted):
             problems.append(f"Q{q['id']}: section not found")
             continue
+        text = "".join(sections[key] for key in wanted)
         for phrase in q["expected_answer_contains"].split(","):
             if phrase.strip().lower() not in text:
                 problems.append(f"Q{q['id']}: '{phrase.strip()}' not in section")

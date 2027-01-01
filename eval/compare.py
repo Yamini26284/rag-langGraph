@@ -3,6 +3,7 @@ Compare plain RAG with the LangGraph flow on the same questions.
 
 Run from the repo root (the API server is not needed):
     python -m eval.compare            # dev questions
+    python -m eval.compare hard       # harder tuning questions
     python -m eval.compare test       # only for the final score
 
 Progress is saved after every question. If a quota runs out, run the same
@@ -110,13 +111,19 @@ def run_one(system, q, sections):
     row = {"id": q["id"], "answerable": q["category"] == "grounded", "question": q["question"]}
     try:
         answer, refused, cited, chunks = SYSTEMS[system](q["question"])
-        want = (q["expected_source_files"][0], q["expected_section"]) if row["answerable"] else None
+        want = []
+        if row["answerable"]:
+            want.append((q["expected_source_files"][0], q["expected_section"]))
+        if "also_needs" in q:
+            want.append(tuple(q["also_needs"]))
+        retrieved = [sections.get(c["chunk_id"]) for c in chunks]
+        used = [sections.get(c) for c in cited]
         scores = [c["score"] for c in chunks]
         row.update(
             answer=answer,
             refused=refused,
-            found_section=want in [sections.get(c["chunk_id"]) for c in chunks],
-            cited_section=want in [sections.get(c) for c in cited],
+            found_section=all(w in retrieved for w in want),
+            cited_section=all(w in used for w in want),
             correct=not refused and all(
                 normalise(p.strip()) in normalise(answer) for p in q["expected_answer_contains"].split(",")),
             avg_score=sum(scores) / len(scores) if scores else None,

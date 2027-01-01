@@ -1,0 +1,464 @@
+[
+  {
+    "id": 1,
+    "split": "dev",
+    "kind": "simple",
+    "question": "My job after a request is CPU-heavy and should run on other servers. What do the docs suggest instead of the built-in background tasks?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_background-tasks.md | Background Tasks > Caveat",
+      "tutorial_background-tasks.md | Background Tasks",
+      "tutorial_background-tasks.md | Background Tasks > Technical Details",
+      "tutorial_background-tasks.md | Background Tasks > Recap"
+    ]
+  },
+  {
+    "id": 5,
+    "split": "dev",
+    "kind": "simple",
+    "question": "How does FastAPI decide whether a function parameter comes from the query string or the request body?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_body.md | Request Body > Request body + path + query parameters",
+      "tutorial_body.md | Request Body > Request body + path parameters",
+      "tutorial_query-params.md | Query Parameters",
+      "tutorial_query-params.md | Query Parameters > Multiple path and query parameters"
+    ]
+  },
+  {
+    "id": 6,
+    "split": "dev",
+    "kind": "simple",
+    "question": "I have one Pydantic body parameter but want the JSON nested under its name. What do I set?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_body-multiple-params.md | Body - Multiple Parameters > Embed a single body parameter",
+      "tutorial_body-nested-models.md | Body - Nested Models",
+      "tutorial_body-nested-models.md | Body - Nested Models > Nested Models",
+      "tutorial_body-multiple-params.md | Body - Multiple Parameters > Singular values in body"
+    ]
+  },
+  {
+    "id": 10,
+    "split": "dev",
+    "kind": "simple",
+    "question": "I catch an exception after yield in a dependency. What must I do next?",
+    "exact_rank": 5,
+    "phrase_rank": 2,
+    "top4": [
+      "tutorial_dependencies_dependencies-with-yield.md | Dependencies with yield > A dependency with `yield` and `try`",
+      "tutorial_dependencies_dependencies-with-yield.md | Dependencies with yield > Dependencies with `yield` and `except`",
+      "tutorial_dependencies_dependencies-with-yield.md | Dependencies with yield",
+      "tutorial_dependencies_dependencies-with-yield.md | Dependencies with yield > Execution of dependencies with `yield`"
+    ]
+  },
+  {
+    "id": 11,
+    "split": "dev",
+    "kind": "simple",
+    "question": "A shared sub-dependency runs only once per request. How do I force it to run every time?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_dependencies_sub-dependencies.md | Sub-dependencies > Using the same dependency multiple times",
+      "tutorial_dependencies_sub-dependencies.md | Sub-dependencies",
+      "tutorial_dependencies_global-dependencies.md | Global Dependencies > Dependencies for groups of *path operations*",
+      "tutorial_dependencies_dependencies-with-yield.md | Dependencies with yield > Lifespan dependencies"
+    ]
+  },
+  {
+    "id": 15,
+    "split": "dev",
+    "kind": "simple",
+    "question": "How do I receive a header that a client sends more than once?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_header-params.md | Header Parameters > Duplicate headers",
+      "tutorial_header-params.md | Header Parameters",
+      "tutorial_header-param-models.md | Header Parameter Models > Combine Parameter Models",
+      "tutorial_header-param-models.md | Header Parameter Models > Optional Header Parameter Models"
+    ]
+  },
+  {
+    "id": 16,
+    "split": "dev",
+    "kind": "simple",
+    "question": "I add MiddlewareA and then MiddlewareB. Which one sees the request first?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_middleware.md | Middleware > Multiple middleware execution order",
+      "tutorial_middleware.md | Middleware",
+      "tutorial_middleware.md | Middleware > Other middlewares",
+      "tutorial_middleware.md | Middleware > Create a middleware"
+    ]
+  },
+  {
+    "id": 20,
+    "split": "dev",
+    "kind": "simple",
+    "question": "I want the docs to show a query parameter as obsolete but keep it working. How?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_query-params-str-validations.md | Query Parameters and String Validations > Deprecating parameters",
+      "tutorial_path-operation-configuration.md | Path Operation Configuration > Deprecate a *path operation*",
+      "tutorial_query-param-models.md | Query Parameter Models > Check the Docs",
+      "tutorial_query-params-str-validations.md | Query Parameters and String Validations > Exclude parameters from OpenAPI"
+    ]
+  },
+  {
+    "id": 21,
+    "split": "dev",
+    "kind": "simple",
+    "question": "How do I hide one query parameter from the generated API schema?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_query-params-str-validations.md | Query Parameters and String Validations > Exclude parameters from OpenAPI",
+      "tutorial_query-param-models.md | Query Parameter Models > Check the Docs",
+      "tutorial_query-params-str-validations.md | Query Parameters and String Validations > Deprecating parameters",
+      "tutorial_query-param-models.md | Query Parameter Models > Forbid Extra Query Parameters"
+    ]
+  },
+  {
+    "id": 25,
+    "split": "dev",
+    "kind": "simple",
+    "question": "If a function has both a return annotation and response_model, which one wins?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_response-model.md | Response Model - Return Type > `response_model` Parameter > `response_model` Priority",
+      "tutorial_response-model.md | Response Model - Return Type > Add an output model > `response_model` or Return Type",
+      "tutorial_response-model.md | Response Model - Return Type",
+      "tutorial_response-model.md | Response Model - Return Type > `response_model` Parameter"
+    ]
+  },
+  {
+    "id": 26,
+    "split": "dev",
+    "kind": "simple",
+    "question": "How do I leave unset default values out of a response?",
+    "exact_rank": 3,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_response-model.md | Response Model - Return Type > Response Model encoding parameters",
+      "tutorial_response-model.md | Response Model - Return Type > Response Model encoding parameters > Use the `response_model_exclude_unset` parameter > Data with values for fields with defaults",
+      "tutorial_response-model.md | Response Model - Return Type > Response Model encoding parameters > Use the `response_model_exclude_unset` parameter",
+      "tutorial_response-model.md | Response Model - Return Type > Response Model encoding parameters > Use the `response_model_exclude_unset` parameter > Data with the same values as the defaults"
+    ]
+  },
+  {
+    "id": 30,
+    "split": "dev",
+    "kind": "simple",
+    "question": "Do routes of a mounted sub-application appear in the main app's OpenAPI docs?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_static-files.md | Static Files > Use `StaticFiles` > What is \"Mounting\"",
+      "tutorial_dependencies_index.md | Dependencies > Integrated with OpenAPI",
+      "tutorial_dependencies_index.md | Dependencies > Integrated with **OpenAPI**",
+      "tutorial_bigger-applications.md | Bigger Applications - Multiple Files > Check the automatic API docs"
+    ]
+  },
+  {
+    "id": 31,
+    "split": "dev",
+    "kind": "simple",
+    "question": "Which package has to be installed before I can use TestClient?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_testing.md | Testing > Using `TestClient`",
+      "tutorial_testing.md | Testing > Testing: extended example > Extended testing file",
+      "tutorial_testing.md | Testing > Separating tests > Testing file",
+      "tutorial_mcp.md | MCP - Model Context Protocol > Try it out"
+    ]
+  },
+  {
+    "id": 35,
+    "split": "dev",
+    "kind": "simple",
+    "question": "Which call creates the database tables for SQLModel table models?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_sql-databases.md | SQL (Relational) Databases > Create the App with a Single Model > Create the Tables",
+      "tutorial_sql-databases.md | SQL (Relational) Databases > Create the App with a Single Model > Create Database Tables on Startup",
+      "tutorial_sql-databases.md | SQL (Relational) Databases > Create the App with a Single Model > Create Models",
+      "tutorial_sql-databases.md | SQL (Relational) Databases > Install `SQLModel`"
+    ]
+  },
+  {
+    "id": 36,
+    "split": "dev",
+    "kind": "simple",
+    "question": "After a dropped SSE connection, which header tells me where to resume?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_server-sent-events.md | Server-Sent Events (SSE) > Resuming with `Last-Event-ID`",
+      "tutorial_server-sent-events.md | Server-Sent Events (SSE) > What are Server-Sent Events?",
+      "tutorial_server-sent-events.md | Server-Sent Events (SSE) > Technical Details",
+      "tutorial_stream-json-lines.md | Stream JSON Lines > Server-Sent Events (SSE)"
+    ]
+  },
+  {
+    "id": 40,
+    "split": "dev",
+    "kind": "simple",
+    "question": "How can my API reject query parameters it does not know about?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_query-param-models.md | Query Parameter Models > Forbid Extra Query Parameters",
+      "tutorial_query-params-str-validations.md | Query Parameters and String Validations > Additional validation",
+      "tutorial_query-params.md | Query Parameters",
+      "tutorial_query-params.md | Query Parameters > Required query parameters"
+    ]
+  },
+  {
+    "id": 41,
+    "split": "dev",
+    "kind": "simple",
+    "question": "How do I keep underscores in header names when using a header model?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_header-param-models.md | Header Parameter Models > Disable Convert Underscores",
+      "tutorial_header-params.md | Header Parameters > Automatic conversion",
+      "tutorial_header-params.md | Header Parameters > Recap",
+      "tutorial_header-param-models.md | Header Parameter Models > Combine Parameter Models"
+    ]
+  },
+  {
+    "id": 45,
+    "split": "dev",
+    "kind": "simple",
+    "question": "A datastore accepts only JSON-compatible data. How do I convert a model holding a datetime?",
+    "exact_rank": 2,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_encoder.md | JSON Compatible Encoder",
+      "tutorial_encoder.md | JSON Compatible Encoder > Using the `jsonable_encoder`",
+      "tutorial_extra-data-types.md | Extra Data Types > Other data types",
+      "tutorial_extra-data-types.md | Extra Data Types"
+    ]
+  },
+  {
+    "id": 101,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "I want to send an email after the user has already got their reply, so they are not kept waiting. What do I use?",
+    "exact_rank": 9,
+    "phrase_rank": 2,
+    "top4": [
+      "tutorial_background-tasks.md | Background Tasks",
+      "tutorial_background-tasks.md | Background Tasks > Recap",
+      "tutorial_middleware.md | Middleware > Create a middleware > Before and after the `response`",
+      "tutorial_index.md | Tutorial - User Guide > Advanced User Guide"
+    ]
+  },
+  {
+    "id": 102,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "My React site runs on another port and the browser blocks its calls to my API. What do I add?",
+    "exact_rank": 5,
+    "phrase_rank": 4,
+    "top4": [
+      "tutorial_cors.md | CORS (Cross-Origin Resource Sharing) > Steps",
+      "tutorial_cors.md | CORS (Cross-Origin Resource Sharing) > Origin",
+      "tutorial_cors.md | CORS (Cross-Origin Resource Sharing)",
+      "tutorial_cors.md | CORS (Cross-Origin Resource Sharing) > More info"
+    ]
+  },
+  {
+    "id": 103,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "Someone asks for an item that does not exist. How do I send back a proper not found error?",
+    "exact_rank": 5,
+    "phrase_rank": 2,
+    "top4": [
+      "tutorial_handling-errors.md | Handling Errors",
+      "tutorial_handling-errors.md | Handling Errors > Use `HTTPException` > The resulting response",
+      "tutorial_handling-errors.md | Handling Errors > Use `HTTPException`",
+      "tutorial_response-status-code.md | Response Status Code > About HTTP status codes"
+    ]
+  },
+  {
+    "id": 104,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "My main.py has become huge. How do I move the user routes into their own file?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_bigger-applications.md | Bigger Applications - Multiple Files > `APIRouter`",
+      "tutorial_bigger-applications.md | Bigger Applications - Multiple Files",
+      "tutorial_bigger-applications.md | Bigger Applications - Multiple Files > The main `FastAPI` > Include the `APIRouter`s for `users` and `items`",
+      "tutorial_bigger-applications.md | Bigger Applications - Multiple Files > An example file structure"
+    ]
+  },
+  {
+    "id": 105,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "I do not want strangers to see that clickable test page on my live site. How do I turn it off?",
+    "exact_rank": null,
+    "phrase_rank": null,
+    "top4": [
+      "tutorial_security_first-steps.md | Security - First Steps > Check it",
+      "tutorial_security_first-steps.md | Security - First Steps > How it looks",
+      "tutorial_path-params.md | Path Parameters > Predefined values > Check the docs",
+      "tutorial_testing.md | Testing > Testing: extended example"
+    ]
+  },
+  {
+    "id": 106,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "Five endpoints need the same page number and page size inputs. How do I avoid copying them?",
+    "exact_rank": null,
+    "phrase_rank": 5,
+    "top4": [
+      "tutorial_path-params.md | Path Parameters > Predefined values",
+      "tutorial_dependencies_classes-as-dependencies.md | Classes as Dependencies > Classes as dependencies",
+      "tutorial_query-param-models.md | Query Parameter Models > Combine Parameter Models",
+      "tutorial_body-multiple-params.md | Body - Multiple Parameters"
+    ]
+  },
+  {
+    "id": 107,
+    "split": "hard",
+    "kind": "two_sections",
+    "question": "My header variable is x_token and a wrong value must block the request, but I never use the value. What header name does the client send, and which decorator argument runs the check?",
+    "exact_rank": null,
+    "phrase_rank": 5,
+    "top4": [
+      "tutorial_security_first-steps.md | Security - First Steps > What it does",
+      "tutorial_header-param-models.md | Header Parameter Models > Check the Docs",
+      "tutorial_header-params.md | Header Parameters > Declare `Header` parameters",
+      "tutorial_header-params.md | Header Parameters"
+    ]
+  },
+  {
+    "id": 108,
+    "split": "hard",
+    "kind": "two_sections",
+    "question": "For a user profile update, how do I keep only the fields the client sent, and how do I stop the password appearing in the reply?",
+    "exact_rank": null,
+    "phrase_rank": 2,
+    "top4": [
+      "tutorial_response-model.md | Response Model - Return Type > Add an output model",
+      "tutorial_body-updates.md | Body - Updates > Partial updates with `PATCH` > Partial updates recap",
+      "tutorial_body-updates.md | Body - Updates > Partial updates with `PATCH` > Using Pydantic's `exclude_unset` parameter",
+      "tutorial_sql-databases.md | SQL (Relational) Databases > Update the App with Multiple Models > Update a Hero with `HeroUpdate`"
+    ]
+  },
+  {
+    "id": 109,
+    "split": "hard",
+    "kind": "two_sections",
+    "question": "I want one database session per request, closed before the reply goes out. Which Python keyword does the dependency use, and what do I pass to Depends?",
+    "exact_rank": 6,
+    "phrase_rank": 3,
+    "top4": [
+      "tutorial_sql-databases.md | SQL (Relational) Databases > Create the App with a Single Model > Create a Session Dependency",
+      "tutorial_dependencies_dependencies-with-yield.md | Dependencies with yield > A database dependency with `yield`",
+      "tutorial_dependencies_dependencies-with-yield.md | Dependencies with yield > Lifespan dependencies",
+      "tutorial_dependencies_dependencies-with-yield.md | Dependencies with yield > Early exit and `scope` > `scope` for sub-dependencies"
+    ]
+  },
+  {
+    "id": 110,
+    "split": "hard",
+    "kind": "two_sections",
+    "question": "I am testing a protected endpoint. What must I install for the test client, and what word goes before the token in the Authorization header?",
+    "exact_rank": 19,
+    "phrase_rank": 3,
+    "top4": [
+      "tutorial_testing.md | Testing > Using `TestClient`",
+      "tutorial_testing.md | Testing > Testing: extended example > Extended testing file",
+      "tutorial_security_first-steps.md | Security - First Steps > What it does",
+      "tutorial_security_simple-oauth2.md | Simple OAuth2 with Password and Bearer"
+    ]
+  },
+  {
+    "id": 111,
+    "split": "hard",
+    "kind": "two_sections",
+    "question": "A search term may be at most 50 characters and should also show as obsolete in the docs. Which two arguments do I give Query?",
+    "exact_rank": 6,
+    "phrase_rank": 3,
+    "top4": [
+      "tutorial_query-params-str-validations.md | Query Parameters and String Validations > Additional validation",
+      "tutorial_query-params-str-validations.md | Query Parameters and String Validations > Add `Query` to `Annotated` in the `q` parameter",
+      "tutorial_query-params-str-validations.md | Query Parameters and String Validations > Deprecating parameters",
+      "tutorial_query-params-str-validations.md | Query Parameters and String Validations > Alternative (old): `Query` as the default value"
+    ]
+  },
+  {
+    "id": 112,
+    "split": "hard",
+    "kind": "false_premise",
+    "question": "The first middleware I add sees the request first, so I should add my logging middleware first, right?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_middleware.md | Middleware > Multiple middleware execution order",
+      "tutorial_middleware.md | Middleware > Other middlewares",
+      "tutorial_middleware.md | Middleware",
+      "tutorial_path-params.md | Path Parameters > Order matters"
+    ]
+  },
+  {
+    "id": 113,
+    "split": "hard",
+    "kind": "false_premise",
+    "question": "JWT tokens are encrypted, so is it safe to put a user's bank details inside one?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_security_oauth2-jwt.md | OAuth2 with Password (and hashing), Bearer with JWT tokens > About JWT",
+      "tutorial_security_oauth2-jwt.md | OAuth2 with Password (and hashing), Bearer with JWT tokens > Handle JWT tokens",
+      "tutorial_security_oauth2-jwt.md | OAuth2 with Password (and hashing), Bearer with JWT tokens > Update the `/token` *path operation* > Technical details about the JWT \"subject\" `sub`",
+      "tutorial_security_oauth2-jwt.md | OAuth2 with Password (and hashing), Bearer with JWT tokens > Password hashing > Why use password hashing"
+    ]
+  },
+  {
+    "id": 114,
+    "split": "hard",
+    "kind": "false_premise",
+    "question": "FastAPI always picks the most specific route, so I can declare /users/me after /users/{user_id}, correct?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_path-params.md | Path Parameters > Order matters",
+      "tutorial_path-params.md | Path Parameters",
+      "tutorial_query-params.md | Query Parameters > Multiple path and query parameters",
+      "tutorial_bigger-applications.md | Bigger Applications - Multiple Files > `APIRouter` > *Path operations* with `APIRouter`"
+    ]
+  },
+  {
+    "id": 115,
+    "split": "hard",
+    "kind": "false_premise",
+    "question": "Background tasks run on a separate worker server, so they are a good fit for my hour-long video processing, yes?",
+    "exact_rank": 1,
+    "phrase_rank": 1,
+    "top4": [
+      "tutorial_background-tasks.md | Background Tasks > Caveat",
+      "tutorial_background-tasks.md | Background Tasks",
+      "tutorial_background-tasks.md | Background Tasks > Recap",
+      "tutorial_background-tasks.md | Background Tasks > Technical Details"
+    ]
+  }
+]

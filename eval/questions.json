@@ -698,5 +698,275 @@
     "expected_section": null,
     "expected_answer_contains": "can't find this",
     "reviewed": false
+  },
+  {
+    "id": 101,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "I want to send an email after the user has already got their reply, so they are not kept waiting. What do I use?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_background-tasks.md"
+    ],
+    "expected_section": "Background Tasks > Add the background task",
+    "expected_answer_contains": "BackgroundTasks",
+    "reviewed": false
+  },
+  {
+    "id": 102,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "My React site runs on another port and the browser blocks its calls to my API. What do I add?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_cors.md"
+    ],
+    "expected_section": "CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`",
+    "expected_answer_contains": "CORSMiddleware",
+    "reviewed": false
+  },
+  {
+    "id": 103,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "Someone asks for an item that does not exist. How do I send back a proper not found error?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_handling-errors.md"
+    ],
+    "expected_section": "Handling Errors > Use `HTTPException` > Raise an `HTTPException` in your code",
+    "expected_answer_contains": "HTTPException",
+    "reviewed": false
+  },
+  {
+    "id": 104,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "My main.py has become huge. How do I move the user routes into their own file?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_bigger-applications.md"
+    ],
+    "expected_section": "Bigger Applications - Multiple Files > `APIRouter`",
+    "expected_answer_contains": "APIRouter",
+    "reviewed": false
+  },
+  {
+    "id": 105,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "I do not want strangers to see that clickable test page on my live site. How do I turn it off?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_metadata.md"
+    ],
+    "expected_section": "Metadata and Docs URLs > Docs URLs",
+    "expected_answer_contains": "docs_url=None",
+    "reviewed": false
+  },
+  {
+    "id": 106,
+    "split": "hard",
+    "kind": "beginner_words",
+    "question": "Five endpoints need the same page number and page size inputs. How do I avoid copying them?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_dependencies_index.md"
+    ],
+    "expected_section": "Dependencies > First Steps > Declare the dependency, in the \"dependant\"",
+    "expected_answer_contains": "Depends",
+    "reviewed": false
+  },
+  {
+    "id": 107,
+    "split": "hard",
+    "kind": "two_sections",
+    "question": "My header variable is x_token and a wrong value must block the request, but I never use the value. What header name does the client send, and which decorator argument runs the check?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_header-params.md"
+    ],
+    "expected_section": "Header Parameters > Automatic conversion",
+    "expected_answer_contains": "x-token, dependencies",
+    "reviewed": false,
+    "also_needs": [
+      "tutorial_dependencies_dependencies-in-path-operation-decorators.md",
+      "Dependencies in path operation decorators > Add `dependencies` to the *path operation decorator*"
+    ]
+  },
+  {
+    "id": 108,
+    "split": "hard",
+    "kind": "two_sections",
+    "question": "For a user profile update, how do I keep only the fields the client sent, and how do I stop the password appearing in the reply?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_body-updates.md"
+    ],
+    "expected_section": "Body - Updates > Partial updates with `PATCH` > Using Pydantic's `exclude_unset` parameter",
+    "expected_answer_contains": "exclude_unset, response_model",
+    "reviewed": false,
+    "also_needs": [
+      "tutorial_response-model.md",
+      "Response Model - Return Type > `response_model` Parameter"
+    ]
+  },
+  {
+    "id": 109,
+    "split": "hard",
+    "kind": "two_sections",
+    "question": "I want one database session per request, closed before the reply goes out. Which Python keyword does the dependency use, and what do I pass to Depends?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_dependencies_dependencies-with-yield.md"
+    ],
+    "expected_section": "Dependencies with yield > A database dependency with `yield`",
+    "expected_answer_contains": "yield, scope",
+    "reviewed": false,
+    "also_needs": [
+      "tutorial_dependencies_dependencies-with-yield.md",
+      "Dependencies with yield > Early exit and `scope`"
+    ]
+  },
+  {
+    "id": 110,
+    "split": "hard",
+    "kind": "two_sections",
+    "question": "I am testing a protected endpoint. What must I install for the test client, and what word goes before the token in the Authorization header?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_testing.md"
+    ],
+    "expected_section": "Testing > Using `TestClient`",
+    "expected_answer_contains": "httpx, Bearer",
+    "reviewed": false,
+    "also_needs": [
+      "tutorial_security_first-steps.md",
+      "Security - First Steps > The `password` flow"
+    ]
+  },
+  {
+    "id": 111,
+    "split": "hard",
+    "kind": "two_sections",
+    "question": "A search term may be at most 50 characters and should also show as obsolete in the docs. Which two arguments do I give Query?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_query-params-str-validations.md"
+    ],
+    "expected_section": "Query Parameters and String Validations > Add more validations",
+    "expected_answer_contains": "max_length, deprecated=True",
+    "reviewed": false,
+    "also_needs": [
+      "tutorial_query-params-str-validations.md",
+      "Query Parameters and String Validations > Deprecating parameters"
+    ]
+  },
+  {
+    "id": 112,
+    "split": "hard",
+    "kind": "false_premise",
+    "question": "The first middleware I add sees the request first, so I should add my logging middleware first, right?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_middleware.md"
+    ],
+    "expected_section": "Middleware > Multiple middleware execution order",
+    "expected_answer_contains": "last",
+    "reviewed": false
+  },
+  {
+    "id": 113,
+    "split": "hard",
+    "kind": "false_premise",
+    "question": "JWT tokens are encrypted, so is it safe to put a user's bank details inside one?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_security_oauth2-jwt.md"
+    ],
+    "expected_section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > About JWT",
+    "expected_answer_contains": "not encrypted",
+    "reviewed": false
+  },
+  {
+    "id": 114,
+    "split": "hard",
+    "kind": "false_premise",
+    "question": "FastAPI always picks the most specific route, so I can declare /users/me after /users/{user_id}, correct?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_path-params.md"
+    ],
+    "expected_section": "Path Parameters > Order matters",
+    "expected_answer_contains": "before",
+    "reviewed": false
+  },
+  {
+    "id": 115,
+    "split": "hard",
+    "kind": "false_premise",
+    "question": "Background tasks run on a separate worker server, so they are a good fit for my hour-long video processing, yes?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_background-tasks.md"
+    ],
+    "expected_section": "Background Tasks > Caveat",
+    "expected_answer_contains": "Celery",
+    "reviewed": false
+  },
+  {
+    "id": 116,
+    "split": "hard",
+    "kind": "near_miss",
+    "question": "How do I revoke a JWT when the user logs out, before it expires?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 117,
+    "split": "hard",
+    "kind": "near_miss",
+    "question": "How do I limit the number of files a client can upload in one request?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 118,
+    "split": "hard",
+    "kind": "near_miss",
+    "question": "How do I configure the connection pool size of the database engine?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 119,
+    "split": "hard",
+    "kind": "near_miss",
+    "question": "How do I replace a dependency with a fake one during tests?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 120,
+    "split": "hard",
+    "kind": "near_miss",
+    "question": "How do I load settings from environment variables using BaseSettings?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
   }
 ]
