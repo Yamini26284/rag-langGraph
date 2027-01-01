@@ -11,15 +11,14 @@ Nodes:
                saying "no."
   generate  -> good path: write answer, cite chunk_id + source_file for
                every claim, using ONLY retrieved text.
-  refuse    -> bad path after retries exhausted: say plainly the docs
+  refuse    -> bad path: say plainly the docs
                don't answer this, include the grade reason.
 
-Branch: grade -> generate (good) OR retry-retrieve OR refuse (bad,
-no retries left). This is a real conditional edge, not an if-statement
-buried inside one node.
+Branch: grade -> generate (good) OR refuse (bad). This is a real
+conditional edge, not an if-statement buried inside one node.
 
-Loop guard: state["retries"] is capped at MAX_RETRIES. Once hit, the
-graph is forced to refuse rather than retry indefinitely.
+There is no retry: an earlier version repeated the same search up to
+twice, and in the eval runs it never changed an outcome.
 """
 import os
 import re
@@ -39,11 +38,10 @@ DIM = int(os.environ.get("EMBEDDING_DIM", 768))
 EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "gemini-embedding-001")
 GENERATION_MODEL = os.environ.get("GENERATION_MODEL", "gemini-2.5-flash")
 
-TOP_K = 8
+TOP_K = 8  # 4 -> 8 raised correct answers on unseen questions, see eval/runs
 HIGH_CONFIDENCE = 0.68   # above this, trust similarity alone — skip the LLM check
 LOW_CONFIDENCE = 0.50    # below this, reject immediately — skip the LLM check
 # between the two: genuinely uncertain, worth spending an LLM call to check
-MAX_RETRIES = 2                # loop guard
 client = genai.Client(api_key=GEMINI_API_KEY)
 pc = Pinecone(api_key=PINECONE_API_KEY)
 index = pc.Index(INDEX_NAME)
@@ -51,7 +49,6 @@ index = pc.Index(INDEX_NAME)
 
 class GraphState(TypedDict):
     question: str
-    retries: int
     chunks: list[dict]
     grade_ok: bool
     grade_reason: str
@@ -117,16 +114,8 @@ def grade_node(state: GraphState) -> GraphState:
     return {**state, "grade_ok": True, "grade_reason": f"borderline similarity (avg={avg_score:.2f}), passed LLM relevance check"}
 
 
-def retry_router(state: GraphState) -> str:
-    if state["grade_ok"]:
-        return "generate"
-    if state["retries"] >= MAX_RETRIES:
-        return "refuse"
-    return "retry"
-
-
-def bump_retry_node(state: GraphState) -> GraphState:
-    return {**state, "retries": state["retries"] + 1}
+def route_after_grade(state: GraphState) -> str:
+    return "generate" if state["grade_ok"] else "refuse"
 
 
 def generate_node(state: GraphState) -> GraphState:
@@ -184,7 +173,6 @@ def build_graph():
 
     graph.add_node("retrieve", retrieve_node)
     graph.add_node("grade", grade_node)
-    graph.add_node("bump_retry", bump_retry_node)
     graph.add_node("generate", generate_node)
     graph.add_node("refuse", refuse_node)
 
@@ -193,11 +181,10 @@ def build_graph():
 
     graph.add_conditional_edges(
         "grade",
-        retry_router,
-        {"generate": "generate", "retry": "bump_retry", "refuse": "refuse"},
+        route_after_grade,
+        {"generate": "generate", "refuse": "refuse"},
     )
 
-    graph.add_edge("bump_retry", "retrieve")
     graph.add_edge("generate", END)
     graph.add_edge("refuse", END)
 
@@ -208,7 +195,6 @@ def ask(question: str) -> dict:
     app_graph = build_graph()
     result = app_graph.invoke({
         "question": question,
-        "retries": 0,
         "chunks": [],
         "grade_ok": False,
         "grade_reason": "",
@@ -219,7 +205,6 @@ def ask(question: str) -> dict:
         "answer": result["answer"],
         "citations": result["citations"],
         "trace": {
-            "retries": result["retries"],
             "grade_reason": result["grade_reason"],
             "retrieved_chunks": [
                 {"chunk_id": c["chunk_id"], "source_file": c["source_file"], "score": c["score"]}
