@@ -18,10 +18,12 @@ What this does, in order:
 import hashlib
 import os
 import re
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import errors
 from pinecone import Pinecone, ServerlessSpec
 
 load_dotenv()
@@ -57,13 +59,20 @@ def chunk_markdown(text: str, source_file: str) -> list[dict]:
         if body:
             chunks.append({"heading": current_heading, "text": f"{current_heading}\n{body}"})
 
+    fence = None  # set while inside a code block, where "#" is a comment
     for line in lines:
-        if re.match(r"^##\s+", line):
+        marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if marker:
+            if fence is None:
+                fence = marker.group(1)
+            elif line.strip().startswith(fence) and set(line.strip()) == {fence[0]}:
+                fence = None
+        if fence is None and re.match(r"^##\s+", line):
             flush()
             current_heading = line.lstrip("#").strip()
             current_body = []
-        elif re.match(r"^#\s+", line):
-            # top-level title — treat as heading context, don't split further
+        elif fence is None and re.match(r"^#\s+", line):
+            # top-level title: treat as heading context, don't split further
             current_heading = line.lstrip("#").strip()
         else:
             current_body.append(line)
@@ -79,13 +88,20 @@ def make_chunk_id(source_file: str, index: int) -> str:
     return hashlib.sha256(raw.encode()).hexdigest()[:16]
 
 
-def embed(text: str) -> list[float]:
-    result = client.models.embed_content(
-        model=EMBEDDING_MODEL,
-        contents=text,
-        config={"output_dimensionality": DIM},
-    )
-    return result.embeddings[0].values
+def embed(text: str, attempts: int = 5) -> list[float]:
+    for attempt in range(attempts):
+        try:
+            result = client.models.embed_content(
+                model=EMBEDDING_MODEL,
+                contents=text,
+                config={"output_dimensionality": DIM},
+            )
+            return result.embeddings[0].values
+        except errors.APIError as e:
+            # wait out rate limits (429); raise anything else, or the last failure
+            if e.code != 429 or attempt == attempts - 1:
+                raise
+            time.sleep(15 * (attempt + 1))
 
 
 def ensure_index():
