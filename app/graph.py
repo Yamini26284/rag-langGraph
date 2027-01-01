@@ -39,7 +39,7 @@ DIM = int(os.environ.get("EMBEDDING_DIM", 768))
 EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "gemini-embedding-001")
 GENERATION_MODEL = os.environ.get("GENERATION_MODEL", "gemini-2.5-flash")
 
-TOP_K = 4
+TOP_K = 8
 HIGH_CONFIDENCE = 0.68   # above this, trust similarity alone — skip the LLM check
 LOW_CONFIDENCE = 0.50    # below this, reject immediately — skip the LLM check
 # between the two: genuinely uncertain, worth spending an LLM call to check

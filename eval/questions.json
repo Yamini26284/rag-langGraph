@@ -710,7 +710,7 @@
     ],
     "expected_section": "Background Tasks > Add the background task",
     "expected_answer_contains": "BackgroundTasks",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 102,
@@ -723,7 +723,7 @@
     ],
     "expected_section": "CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`",
     "expected_answer_contains": "CORSMiddleware",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 103,
@@ -736,7 +736,7 @@
     ],
     "expected_section": "Handling Errors > Use `HTTPException` > Raise an `HTTPException` in your code",
     "expected_answer_contains": "HTTPException",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 104,
@@ -749,7 +749,7 @@
     ],
     "expected_section": "Bigger Applications - Multiple Files > `APIRouter`",
     "expected_answer_contains": "APIRouter",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 105,
@@ -762,7 +762,7 @@
     ],
     "expected_section": "Metadata and Docs URLs > Docs URLs",
     "expected_answer_contains": "docs_url=None",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 106,
@@ -775,7 +775,7 @@
     ],
     "expected_section": "Dependencies > First Steps > Declare the dependency, in the \"dependant\"",
     "expected_answer_contains": "Depends",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 107,
@@ -788,7 +788,7 @@
     ],
     "expected_section": "Header Parameters > Automatic conversion",
     "expected_answer_contains": "x-token, dependencies",
-    "reviewed": false,
+    "reviewed": true,
     "also_needs": [
       "tutorial_dependencies_dependencies-in-path-operation-decorators.md",
       "Dependencies in path operation decorators > Add `dependencies` to the *path operation decorator*"
@@ -805,7 +805,7 @@
     ],
     "expected_section": "Body - Updates > Partial updates with `PATCH` > Using Pydantic's `exclude_unset` parameter",
     "expected_answer_contains": "exclude_unset, response_model",
-    "reviewed": false,
+    "reviewed": true,
     "also_needs": [
       "tutorial_response-model.md",
       "Response Model - Return Type > `response_model` Parameter"
@@ -822,7 +822,7 @@
     ],
     "expected_section": "Dependencies with yield > A database dependency with `yield`",
     "expected_answer_contains": "yield, scope",
-    "reviewed": false,
+    "reviewed": true,
     "also_needs": [
       "tutorial_dependencies_dependencies-with-yield.md",
       "Dependencies with yield > Early exit and `scope`"
@@ -839,7 +839,7 @@
     ],
     "expected_section": "Testing > Using `TestClient`",
     "expected_answer_contains": "httpx, Bearer",
-    "reviewed": false,
+    "reviewed": true,
     "also_needs": [
       "tutorial_security_first-steps.md",
       "Security - First Steps > The `password` flow"
@@ -856,7 +856,7 @@
     ],
     "expected_section": "Query Parameters and String Validations > Add more validations",
     "expected_answer_contains": "max_length, deprecated=True",
-    "reviewed": false,
+    "reviewed": true,
     "also_needs": [
       "tutorial_query-params-str-validations.md",
       "Query Parameters and String Validations > Deprecating parameters"
@@ -873,7 +873,7 @@
     ],
     "expected_section": "Middleware > Multiple middleware execution order",
     "expected_answer_contains": "last",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 113,
@@ -886,7 +886,7 @@
     ],
     "expected_section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > About JWT",
     "expected_answer_contains": "not encrypted",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 114,
@@ -899,7 +899,7 @@
     ],
     "expected_section": "Path Parameters > Order matters",
     "expected_answer_contains": "before",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 115,
@@ -912,7 +912,7 @@
     ],
     "expected_section": "Background Tasks > Caveat",
     "expected_answer_contains": "Celery",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 116,
@@ -923,7 +923,7 @@
     "expected_source_files": [],
     "expected_section": null,
     "expected_answer_contains": "can't find this",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 117,
@@ -934,7 +934,7 @@
     "expected_source_files": [],
     "expected_section": null,
     "expected_answer_contains": "can't find this",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 118,
@@ -945,7 +945,7 @@
     "expected_source_files": [],
     "expected_section": null,
     "expected_answer_contains": "can't find this",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 119,
@@ -956,7 +956,7 @@
     "expected_source_files": [],
     "expected_section": null,
     "expected_answer_contains": "can't find this",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": 120,
@@ -967,6 +967,6 @@
     "expected_source_files": [],
     "expected_section": null,
     "expected_answer_contains": "can't find this",
-    "reviewed": false
+    "reviewed": true
   }
 ]
