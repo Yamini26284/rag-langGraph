@@ -1,0 +1,702 @@
+[
+  {
+    "id": 1,
+    "split": "dev",
+    "question": "My job after a request is CPU-heavy and should run on other servers. What do the docs suggest instead of the built-in background tasks?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_background-tasks.md"
+    ],
+    "expected_section": "Background Tasks > Caveat",
+    "expected_answer_contains": "Celery",
+    "reviewed": false
+  },
+  {
+    "id": 2,
+    "split": "test",
+    "question": "A shared router cannot be edited. How can I still put all its routes under /admin in my app?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_bigger-applications.md"
+    ],
+    "expected_section": "Bigger Applications - Multiple Files > The main `FastAPI` > Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`",
+    "expected_answer_contains": "include_router, prefix",
+    "reviewed": false
+  },
+  {
+    "id": 3,
+    "split": "test",
+    "question": "Inside app/routers/items.py, what do two leading dots in an import refer to?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_bigger-applications.md"
+    ],
+    "expected_section": "Bigger Applications - Multiple Files > Another module with `APIRouter` > Import the dependencies > How relative imports work",
+    "expected_answer_contains": "parent",
+    "reviewed": false
+  },
+  {
+    "id": 4,
+    "split": "test",
+    "question": "For a PATCH request, how do I get only the fields the client actually sent?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_body-updates.md"
+    ],
+    "expected_section": "Body - Updates > Partial updates with `PATCH` > Using Pydantic's `exclude_unset` parameter",
+    "expected_answer_contains": "exclude_unset=True",
+    "reviewed": false
+  },
+  {
+    "id": 5,
+    "split": "dev",
+    "question": "How does FastAPI decide whether a function parameter comes from the query string or the request body?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_body.md"
+    ],
+    "expected_section": "Request Body > Request body + path + query parameters",
+    "expected_answer_contains": "Pydantic, query",
+    "reviewed": false
+  },
+  {
+    "id": 6,
+    "split": "dev",
+    "question": "I have one Pydantic body parameter but want the JSON nested under its name. What do I set?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_body-multiple-params.md"
+    ],
+    "expected_section": "Body - Multiple Parameters > Embed a single body parameter",
+    "expected_answer_contains": "embed=True",
+    "reviewed": false
+  },
+  {
+    "id": 7,
+    "split": "test",
+    "question": "Why is allowing every origin with an asterisk a problem when my frontend sends cookies?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_cors.md"
+    ],
+    "expected_section": "CORS (Cross-Origin Resource Sharing) > Wildcards",
+    "expected_answer_contains": "credentials",
+    "reviewed": false
+  },
+  {
+    "id": 8,
+    "split": "test",
+    "question": "Which kind of request does the CORS middleware treat as a preflight?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_cors.md"
+    ],
+    "expected_section": "CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > CORS preflight requests",
+    "expected_answer_contains": "OPTIONS",
+    "reviewed": false
+  },
+  {
+    "id": 9,
+    "split": "test",
+    "question": "How can I make a yield dependency clean up before the response goes out?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_dependencies_dependencies-with-yield.md"
+    ],
+    "expected_section": "Dependencies with yield > Early exit and `scope`",
+    "expected_answer_contains": "scope=\"function\"",
+    "reviewed": false
+  },
+  {
+    "id": 10,
+    "split": "dev",
+    "question": "I catch an exception after yield in a dependency. What must I do next?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_dependencies_dependencies-with-yield.md"
+    ],
+    "expected_section": "Dependencies with yield > Dependencies with `yield` and `except` > Always `raise` in Dependencies with `yield` and `except`",
+    "expected_answer_contains": "raise",
+    "reviewed": false
+  },
+  {
+    "id": 11,
+    "split": "dev",
+    "question": "A shared sub-dependency runs only once per request. How do I force it to run every time?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_dependencies_sub-dependencies.md"
+    ],
+    "expected_section": "Sub-dependencies > Using the same dependency multiple times",
+    "expected_answer_contains": "use_cache=False",
+    "reviewed": false
+  },
+  {
+    "id": 12,
+    "split": "test",
+    "question": "How can an error response raised from my endpoint carry an extra HTTP header?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_handling-errors.md"
+    ],
+    "expected_section": "Handling Errors > Add custom headers",
+    "expected_answer_contains": "headers",
+    "reviewed": false
+  },
+  {
+    "id": 13,
+    "split": "test",
+    "question": "Which HTTPException class should my custom exception handler be registered for?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_handling-errors.md"
+    ],
+    "expected_section": "Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body > FastAPI's `HTTPException` vs Starlette's `HTTPException`",
+    "expected_answer_contains": "Starlette",
+    "reviewed": false
+  },
+  {
+    "id": 14,
+    "split": "test",
+    "question": "My parameter is called user_agent. Which HTTP header does FastAPI read for it?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_header-params.md"
+    ],
+    "expected_section": "Header Parameters > Automatic conversion",
+    "expected_answer_contains": "user-agent",
+    "reviewed": false
+  },
+  {
+    "id": 15,
+    "split": "dev",
+    "question": "How do I receive a header that a client sends more than once?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_header-params.md"
+    ],
+    "expected_section": "Header Parameters > Duplicate headers",
+    "expected_answer_contains": "list",
+    "reviewed": false
+  },
+  {
+    "id": 16,
+    "split": "dev",
+    "question": "I add MiddlewareA and then MiddlewareB. Which one sees the request first?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_middleware.md"
+    ],
+    "expected_section": "Middleware > Multiple middleware execution order",
+    "expected_answer_contains": "MiddlewareB",
+    "reviewed": false
+  },
+  {
+    "id": 17,
+    "split": "test",
+    "question": "Which timer do the docs use to measure request processing time in middleware?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_middleware.md"
+    ],
+    "expected_section": "Middleware > Create a middleware > Before and after the `response`",
+    "expected_answer_contains": "perf_counter",
+    "reviewed": false
+  },
+  {
+    "id": 18,
+    "split": "test",
+    "question": "Why does my /users/me route have to be declared before /users/{user_id}?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_path-params.md"
+    ],
+    "expected_section": "Path Parameters > Order matters",
+    "expected_answer_contains": "order",
+    "reviewed": false
+  },
+  {
+    "id": 19,
+    "split": "test",
+    "question": "How can a single path parameter capture a value that contains slashes?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_path-params.md"
+    ],
+    "expected_section": "Path Parameters > Path parameters containing paths > Path convertor",
+    "expected_answer_contains": ":path",
+    "reviewed": false
+  },
+  {
+    "id": 20,
+    "split": "dev",
+    "question": "I want the docs to show a query parameter as obsolete but keep it working. How?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_query-params-str-validations.md"
+    ],
+    "expected_section": "Query Parameters and String Validations > Deprecating parameters",
+    "expected_answer_contains": "deprecated=True",
+    "reviewed": false
+  },
+  {
+    "id": 21,
+    "split": "dev",
+    "question": "How do I hide one query parameter from the generated API schema?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_query-params-str-validations.md"
+    ],
+    "expected_section": "Query Parameters and String Validations > Exclude parameters from OpenAPI",
+    "expected_answer_contains": "include_in_schema=False",
+    "reviewed": false
+  },
+  {
+    "id": 22,
+    "split": "test",
+    "question": "The URL uses item-query, which is not a legal Python name. What do I do?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_query-params-str-validations.md"
+    ],
+    "expected_section": "Query Parameters and String Validations > Alias parameters",
+    "expected_answer_contains": "alias",
+    "reviewed": false
+  },
+  {
+    "id": 23,
+    "split": "test",
+    "question": "Which attribute of an uploaded file gives its MIME type?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_request-files.md"
+    ],
+    "expected_section": "Request Files > File Parameters with `UploadFile` > `UploadFile`",
+    "expected_answer_contains": "content_type",
+    "reviewed": false
+  },
+  {
+    "id": 24,
+    "split": "test",
+    "question": "What encoding does a form use once it includes files?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_request-files.md"
+    ],
+    "expected_section": "Request Files > What is \"Form Data\"",
+    "expected_answer_contains": "multipart/form-data",
+    "reviewed": false
+  },
+  {
+    "id": 25,
+    "split": "dev",
+    "question": "If a function has both a return annotation and response_model, which one wins?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_response-model.md"
+    ],
+    "expected_section": "Response Model - Return Type > `response_model` Parameter > `response_model` Priority",
+    "expected_answer_contains": "response_model",
+    "reviewed": false
+  },
+  {
+    "id": 26,
+    "split": "dev",
+    "question": "How do I leave unset default values out of a response?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_response-model.md"
+    ],
+    "expected_section": "Response Model - Return Type > Response Model encoding parameters > Use the `response_model_exclude_unset` parameter",
+    "expected_answer_contains": "response_model_exclude_unset",
+    "reviewed": false
+  },
+  {
+    "id": 27,
+    "split": "test",
+    "question": "I need an unusual return annotation that is not a valid Pydantic field. How do I stop FastAPI using it?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_response-model.md"
+    ],
+    "expected_section": "Response Model - Return Type > Other Return Type Annotations > Disable Response Model",
+    "expected_answer_contains": "response_model=None",
+    "reviewed": false
+  },
+  {
+    "id": 28,
+    "split": "test",
+    "question": "Where can I get named constants so I do not memorise status code numbers?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_response-status-code.md"
+    ],
+    "expected_section": "Response Status Code > Shortcut to remember the names",
+    "expected_answer_contains": "status",
+    "reviewed": false
+  },
+  {
+    "id": 29,
+    "split": "test",
+    "question": "Where can I write a long Markdown description for an endpoint besides the decorator?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_path-operation-configuration.md"
+    ],
+    "expected_section": "Path Operation Configuration > Description from docstring",
+    "expected_answer_contains": "docstring",
+    "reviewed": false
+  },
+  {
+    "id": 30,
+    "split": "dev",
+    "question": "Do routes of a mounted sub-application appear in the main app's OpenAPI docs?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_static-files.md"
+    ],
+    "expected_section": "Static Files > Use `StaticFiles` > What is \"Mounting\"",
+    "expected_answer_contains": "independent",
+    "reviewed": false
+  },
+  {
+    "id": 31,
+    "split": "dev",
+    "question": "Which package has to be installed before I can use TestClient?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_testing.md"
+    ],
+    "expected_section": "Testing > Using `TestClient`",
+    "expected_answer_contains": "httpx",
+    "reviewed": false
+  },
+  {
+    "id": 32,
+    "split": "test",
+    "question": "Which password hashing algorithm does the JWT tutorial recommend?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_security_oauth2-jwt.md"
+    ],
+    "expected_section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Install `pwdlib`",
+    "expected_answer_contains": "Argon2",
+    "reviewed": false
+  },
+  {
+    "id": 33,
+    "split": "test",
+    "question": "Can someone who holds a JWT read what is inside it?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_security_oauth2-jwt.md"
+    ],
+    "expected_section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > About JWT",
+    "expected_answer_contains": "not encrypted",
+    "reviewed": false
+  },
+  {
+    "id": 34,
+    "split": "test",
+    "question": "In the password flow, how are several scopes sent in the form field?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_security_simple-oauth2.md"
+    ],
+    "expected_section": "Simple OAuth2 with Password and Bearer > Get the `username` and `password` > `scope`",
+    "expected_answer_contains": "space",
+    "reviewed": false
+  },
+  {
+    "id": 35,
+    "split": "dev",
+    "question": "Which call creates the database tables for SQLModel table models?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_sql-databases.md"
+    ],
+    "expected_section": "SQL (Relational) Databases > Create the App with a Single Model > Create the Tables",
+    "expected_answer_contains": "create_all",
+    "reviewed": false
+  },
+  {
+    "id": 36,
+    "split": "dev",
+    "question": "After a dropped SSE connection, which header tells me where to resume?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_server-sent-events.md"
+    ],
+    "expected_section": "Server-Sent Events (SSE) > Resuming with `Last-Event-ID`",
+    "expected_answer_contains": "Last-Event-ID",
+    "reviewed": false
+  },
+  {
+    "id": 37,
+    "split": "test",
+    "question": "How do I send a plain [DONE] marker over SSE without JSON encoding it?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_server-sent-events.md"
+    ],
+    "expected_section": "Server-Sent Events (SSE) > Raw Data",
+    "expected_answer_contains": "raw_data",
+    "reviewed": false
+  },
+  {
+    "id": 38,
+    "split": "test",
+    "question": "How do I switch off the OpenAPI schema entirely?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_metadata.md"
+    ],
+    "expected_section": "Metadata and Docs URLs > OpenAPI URL",
+    "expected_answer_contains": "openapi_url=None",
+    "reviewed": false
+  },
+  {
+    "id": 39,
+    "split": "test",
+    "question": "What decides the order of tag groups in the docs page?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_metadata.md"
+    ],
+    "expected_section": "Metadata and Docs URLs > Metadata for tags > Order of tags",
+    "expected_answer_contains": "order",
+    "reviewed": false
+  },
+  {
+    "id": 40,
+    "split": "dev",
+    "question": "How can my API reject query parameters it does not know about?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_query-param-models.md"
+    ],
+    "expected_section": "Query Parameter Models > Forbid Extra Query Parameters",
+    "expected_answer_contains": "forbid",
+    "reviewed": false
+  },
+  {
+    "id": 41,
+    "split": "dev",
+    "question": "How do I keep underscores in header names when using a header model?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_header-param-models.md"
+    ],
+    "expected_section": "Header Parameter Models > Disable Convert Underscores",
+    "expected_answer_contains": "convert_underscores",
+    "reviewed": false
+  },
+  {
+    "id": 42,
+    "split": "test",
+    "question": "A single-page app route returns 404 on refresh. How should I serve the build?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_frontend.md"
+    ],
+    "expected_section": "Frontend > Client-Side Routing",
+    "expected_answer_contains": "fallback=\"index.html\"",
+    "reviewed": false
+  },
+  {
+    "id": 43,
+    "split": "test",
+    "question": "How do I require a path integer to be at least 1?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_path-params-numeric-validations.md"
+    ],
+    "expected_section": "Path Parameters and Numeric Validations > Number validations: greater than or equal",
+    "expected_answer_contains": "ge=1",
+    "reviewed": false
+  },
+  {
+    "id": 44,
+    "split": "test",
+    "question": "In what text format are datetime values sent and returned?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_extra-data-types.md"
+    ],
+    "expected_section": "Extra Data Types > Other data types",
+    "expected_answer_contains": "ISO 8601",
+    "reviewed": false
+  },
+  {
+    "id": 45,
+    "split": "dev",
+    "question": "A datastore accepts only JSON-compatible data. How do I convert a model holding a datetime?",
+    "category": "grounded",
+    "expected_source_files": [
+      "tutorial_encoder.md"
+    ],
+    "expected_section": "JSON Compatible Encoder > Using the `jsonable_encoder`",
+    "expected_answer_contains": "jsonable_encoder",
+    "reviewed": false
+  },
+  {
+    "id": 46,
+    "split": "dev",
+    "question": "How do I add rate limiting to a FastAPI endpoint?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 47,
+    "split": "test",
+    "question": "What is the maximum upload size FastAPI accepts by default?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 48,
+    "split": "test",
+    "question": "How do I configure Celery with Redis as the broker for FastAPI?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 49,
+    "split": "test",
+    "question": "How do I write an Alembic migration that adds a column to my table?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 50,
+    "split": "dev",
+    "question": "How do I implement JWT refresh tokens?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 51,
+    "split": "dev",
+    "question": "How do I store the access token in an HttpOnly cookie after login?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 52,
+    "split": "test",
+    "question": "How do I validate an X-API-Key header using APIKeyHeader?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 53,
+    "split": "test",
+    "question": "How many Uvicorn workers should I run on an 8-core server?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 54,
+    "split": "test",
+    "question": "How do I write a Dockerfile for a FastAPI app?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 55,
+    "split": "dev",
+    "question": "How do I create a WebSocket endpoint?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 56,
+    "split": "dev",
+    "question": "How do I enable GZip compression for responses?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 57,
+    "split": "test",
+    "question": "How do I connect FastAPI to MongoDB?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 58,
+    "split": "test",
+    "question": "How do I add a GraphQL schema with resolvers?",
+    "category": "adversarial",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 59,
+    "split": "test",
+    "question": "How do I centre a div with CSS?",
+    "category": "out_of_corpus",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 60,
+    "split": "dev",
+    "question": "How do I reverse a linked list in Java?",
+    "category": "out_of_corpus",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  },
+  {
+    "id": 61,
+    "split": "dev",
+    "question": "What is the capital of Australia?",
+    "category": "out_of_corpus",
+    "expected_source_files": [],
+    "expected_section": null,
+    "expected_answer_contains": "can't find this",
+    "reviewed": false
+  }
+]
